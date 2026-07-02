@@ -4,35 +4,26 @@
 <table class="table">
   <thead class="thead-dark">
     <tr>
-      <th scope="col">#</th>
-      <th scope="col">Nombre</th>
-      <th scope="col">Tipo Documento</th>
-      <th scope="col">Numero Documento</th>
-      <th scope="col">Direccion</th>
+      <th scope="col">Id</th>
+      <th scope="col">Documento</th>
+      <th scope="col">Nombre</th>      
+      <th scope="col">Dirección</th>
+      <th scope="col">Teléfono</th>
+      <th scope="col">Email</th>
     </tr>
   </thead>
   <tbody>
-    <tr>
-      <th scope="row">1</th>
-      <td>Mark</td>
-      <td>CC</td>
-      <td>7444774</td>
-      <td>Cra 3</td>
-    </tr>
-    <tr>
-      <th scope="row">2</th>
-      <td>Jacob</td>
-      <td>Thornton</td>
-      <td>@fat</td>
-      <td>@Calle 4</td>
-    </tr>
-    <tr>
-      <th scope="row">3</th>
-      <td>Larry</td>
-      <td>the Bird</td>
-      <td>@twitter</td>
-      <td>@Av 10</td>
-    </tr>
+    {% for cliente in clientes %}
+      <tr>
+        <th scope="row">{{ cliente.id }}</th>
+        <td>{{ cliente.documento }}</td>
+        <td>{{ cliente.nombre }}</td>     
+        <td>{{ cliente.direccion }}</td>
+        <td>{{ cliente.telefono }}</td>
+        <td>{{ cliente.email }}</td>
+      </tr>
+    {% endfor %}
+   
   </tbody>
 </table>
 {% endblock contenido %}  

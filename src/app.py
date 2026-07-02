@@ -1,18 +1,9 @@
-from flask import Flask, render_template
+from src import create_app
 
-app = Flask(__name__)
+app = create_app('development')
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    print('✓ Frontend corriendo en http://localhost:5001')
+    app.run(debug=True, port=5001)
 
-@app.route("/")
-def index():
-    return render_template("index.html", nombre_usuario = "Jroge Ballesteros")
 
-@app.route("/lista-clientes")
-def listaClientes():
-    return render_template("ListaClientes.html")
-
-@app.route("/nuevo-cliente")
-def nuevoCliente():
-    return render_template("NuevoCliente.html")
