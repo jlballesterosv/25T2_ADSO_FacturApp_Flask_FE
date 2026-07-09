@@ -18,4 +18,28 @@ def index():
         clientes = []
 
     print(clientes)  # Debugging line to check the structure of the response
-    return render_template('ListaClientes.html', clientes=clientes, q=q)
+    return render_template('Clientes/ListaClientes.html', clientes=clientes, q=q)
+
+@cliente_bp.route('/nuevo', methods=['GET', 'POST'])
+def nuevo():
+    if request.method == 'POST':
+        nombre = request.form.get('nombre')
+        email = request.form.get('email')
+        telefono = request.form.get('telefono')
+        direccion = request.form.get('direccion')
+        documento = request.form.get('documento')
+
+        try:
+            _client().post('/clientes/', json={
+                'nombre': nombre,
+                'email': email,
+                'telefono': telefono,
+                'direccion': direccion,
+                'documento': documento
+            })
+            flash('Cliente creado exitosamente', 'success')
+            return redirect(url_for('clientes.index'))
+        except APIError as e:
+            flash(f'Error al crear cliente: {e.message}', 'danger')
+
+    return render_template('Clientes/form.html')

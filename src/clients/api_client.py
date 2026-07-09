@@ -71,6 +71,10 @@ class APIClient:
         print (r.text)
         return self._handle(r)
     
+    def post(self, path, json=None):
+        r = httpx.post(self._url(path), json=json, headers=self.headers, timeout=10)
+        return self._handle(r)
+    
     @staticmethod
     def as_list(data):
         """Normaliza respuesta a lista, sea directa o paginada."""
