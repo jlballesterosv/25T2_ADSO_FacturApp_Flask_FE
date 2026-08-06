@@ -1,5 +1,6 @@
 from flask import Blueprint, render_template, redirect, url_for, flash, request, session
 from src.clients.api_client import APIClient, APIError
+from src.controllers.auth_controller import login_required, rol_required
 
 cliente_bp = Blueprint('clientes', __name__)
 
@@ -8,6 +9,7 @@ def _client():
     return APIClient(session.get('api_token'))
 
 @cliente_bp.route('/')
+@login_required
 def index():
     q = request.args.get('q', '').strip()
     try:
@@ -21,6 +23,7 @@ def index():
     return render_template('Clientes/ListaClientes.html', clientes=clientes, q=q)
 
 @cliente_bp.route('/nuevo', methods=['GET', 'POST'])
+@login_required
 def nuevo():
     if request.method == 'POST':
         nombre = request.form.get('nombre')
